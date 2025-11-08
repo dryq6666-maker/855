@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>猛插何一 MCHY — Presale</title>
+  <meta name="description" content="猛插何一 MCHY 移动端预售页面模板" />
+  <style>
+    :root {
+      --bg-1: #0f0a1a;
+      --accent-1: #ff5fa2;
+      --accent-2: #7c4dff;
+      --muted: #bdb3d9;
+      --glass: rgba(255,255,255,0.06);
+      --card-radius: 16px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg-1),#0b0b14);
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:16px;
+    }
+    .container{width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px;}
+    .card{
+      background:rgba(255,255,255,0.04);
+      border-radius:var(--card-radius);
+      padding:16px;
+      box-shadow:0 4px 18px rgba(0,0,0,0.4);
+    }
+    .brand{display:flex;align-items:center;gap:10px;}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;}
+    .brand h1{font-size:20px;}
+    .brand p{font-size:12px;color:var(--muted);}
+
+    .big-title{font-size:26px;margin-top:10px;line-height:1.2;}
+    .subtitle{font-size:13px;color:var(--muted);margin:8px 0 14px;}
+
+    .progress-wrap{margin-top:6px;}
+    .progress-bar{height:14px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;}
+    .progress-inner{height:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));width:0%;transition:width .5s ease;}
+    .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+    .stat{flex:1 1 45%;background:var(--glass);padding:8px;border-radius:10px;text-align:center;font-size:12px;color:var(--muted)}
+
+    .image-portrait{width:100%;border-radius:12px;overflow:hidden;background:#14121b;display:flex;align-items:center;justify-content:center;}
+    .image-portrait img{width:100%;height:auto;display:block;}
+
+    .btn{flex:1;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));padding:14px 0;border:none;border-radius:10px;font-weight:700;color:#111;font-size:16px;text-align:center;cursor:pointer;}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--muted)}
+
+    .wallet{word-break:break-all;font-family:monospace;background:rgba(255,255,255,0.05);padding:10px;border-radius:8px;font-size:12px;display:flex;justify-content:space-between;align-items:center;}
+    .small{font-size:12px;color:var(--muted)}
+
+    footer{margin-top:12px;font-size:11px;color:var(--muted);text-align:center;}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="card" style="text-align:center">
+      <div class="image-portrait">
+        <img src="A_digital_illustration_in_a_modern,_semi-realistic.png" alt="何一 插画风头像">
+      </div>
+      <div class="brand" style="justify-content:center;margin-top:12px">
+        <div class="logo">MCHY</div>
+        <div>
+          <h1>猛插何一 — MCHY</h1>
+          <p>移动端预售模板</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="big-title">参与预售</div>
+      <div class="subtitle">进度仅为演示效果，不涉及真实交易</div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progress" class="progress-inner"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--muted)">
+          <div>已售 <span id="soldDisplay">0 BNB</span></div>
+          <div>封顶 <strong id="capDisplay">100 BNB</strong></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">总量<br><strong id="totalSupply">2,000,000,000</strong></div>
+        <div class="stat">价格<br><strong id="rate">1 BNB = 2,000,000 MCHY</strong></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="small">预售地址</div>
+        <div class="wallet" id="walletBox">
+          <span id="wallet">0xa66c4c7e89b31496717aa1eb3b27e250c0e8d328</span>
+          <button class="btn secondary" style="padding:6px 10px;font-size:12px" onclick="copyWallet()">复制</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;">
+        <button class="btn" onclick="simulateBuy(0.5)">猛插一下（0.5BNB）</button>
+        <button class="btn secondary" onclick="simulateBuy(5)">猛插一下（5BNB）</button>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <div style="font-weight:700;font-size:18px">赶快加入！</div>
+      <div class="small">了解预售规则和领取方式</div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+        <button class="btn" onclick="alert('请使用钱包转账到页面显示的地址（示例）')">如何购买</button>
+        <button class="btn secondary" onclick="window.open('https://t.me','_blank')">加入社群</button>
+      </div>
+    </div>
+
+    <footer>© 2025 MCHY 模板 — 适配移动端显示</footer>
+  </div>
+
+  <script>
+    const CONFIG = {capBNB:100.0,totalSupply:2000000000,rateStr:'1 BNB = 2,000,000 MCHY',wallet:'0xa66c4c7e89b31496717aa1eb3b27e250c0e8d328'};
+    document.getElementById('capDisplay').textContent = CONFIG.capBNB + ' BNB';
+    document.getElementById('totalSupply').textContent = CONFIG.totalSupply.toLocaleString();
+    document.getElementById('rate').textContent = CONFIG.rateStr;
+    document.getElementById('wallet').textContent = CONFIG.wallet;
+
+    let sold = 0.0;
+    function updateUI(){const pct = Math.min(100,(sold/CONFIG.capBNB)*100);document.getElementById('progress').style.width=pct+'%';document.getElementById('soldDisplay').textContent=sold.toFixed(3)+' BNB';}
+    function simulateBuy(amount){const step=amount/15;let i=0;const t=setInterval(()=>{if(i++>=15){clearInterval(t);}sold=Math.min(CONFIG.capBNB,sold+step);updateUI();},30)}
+    function copyWallet(){navigator.clipboard.writeText(CONFIG.wallet).then(()=>alert('地址已复制：'+CONFIG.wallet));}
+    sold=Math.round((Math.random()*0.22+0.04)*CONFIG.capBNB*1000)/1000;updateUI();
+  </script>
+</body>
+</html>
